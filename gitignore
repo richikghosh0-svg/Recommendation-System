@@ -1,0 +1,8 @@
+venv/
+models/
+__pycache__/
+*.pyc
+data/feedback.csv
+data/feedback.csv.bak
+nn_scores.npy
+data/ml-100k.zip
