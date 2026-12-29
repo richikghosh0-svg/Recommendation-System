@@ -7,7 +7,10 @@ APP_SUBTITLE = "Hybrid Edition"      # change this to whatever you like
 
 CSS = """
 <style>
-  .block-container { padding-top: 1.2rem; max-width: 1500px; }
+  .block-container { padding: 1.2rem 1.6rem 2rem 1.6rem; max-width: none; }
+  section[data-testid="stSidebar"], section[data-testid="stSidebar"] > div:first-child {
+    width: 290px !important; min-width: 290px !important; max-width: 290px !important; }
+  section[data-testid="stSidebar"] [data-testid="stSidebarUserContent"] { padding: 1rem 1rem 2rem 1rem; }
   header[data-testid="stHeader"] { background: transparent; }
 
   /* ---- top bar ---- */
@@ -42,22 +45,26 @@ CSS = """
   .mr-card { margin-bottom:6px; }
   .mr-poster { width:100%; aspect-ratio: 2 / 3; border-radius:10px; background-size:cover;
     background-position:center; display:flex; align-items:center; justify-content:center;
-    text-align:center; padding:8px; font-weight:800; font-size:1.05rem; color:#ffffffcc;
+    text-align:center; padding:8px; font-weight:800; font-size:.95rem; color:#ffffffcc; overflow:hidden;
     border:1px solid #25453a; }
-  .mr-title { margin-top:8px; font-weight:700; font-size:.92rem; line-height:1.25; min-height:2.5em; }
-  .mr-chip { display:inline-block; margin-top:4px; padding:2px 9px; border-radius:999px; font-size:.72rem;
+  .mr-title { margin-top:8px; font-weight:700; font-size:.84rem; line-height:1.25; height:2.5em; overflow:hidden;
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
+  .mr-chip { display:block; width:fit-content; max-width:100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+    margin-top:4px; padding:2px 9px; border-radius:999px; font-size:.68rem;
     background:#1a2c26; border:1px solid #2c4a3f; color:#a9cdbf; }
   div[data-testid="stVerticalBlockBorderWrapper"] { border-color:#25453a !important; border-radius:12px !important; }
+  div[data-testid="stVerticalBlockBorderWrapper"] > div { padding: .55rem !important; }
 
   /* ---- buttons ---- */
-  .stButton > button { border-radius:10px; border:1px solid #2c5a4a; background:#10241d; }
+  .stButton > button { border-radius:10px; border:1px solid #2c5a4a; background:#10241d;
+    padding:.2rem .3rem; min-height:2rem; white-space:nowrap; }
   .stButton > button:hover { border-color:#2fe0a0; color:#2fe0a0; }
 
   /* ---- stats panel ---- */
   .mr-panel-title { font-size:.8rem; letter-spacing:.14em; text-transform:uppercase; color:#7fb5a2; margin-bottom:8px; }
   .mr-stat { padding:12px 14px; margin-bottom:10px; border-radius:12px; background:#0f1f1a; border:1px solid #25453a; }
   .mr-stat .lb { font-size:.78rem; color:#8fbfae; }
-  .mr-stat .vl { font-size:1.15rem; font-weight:800; }
+  .mr-stat .vl { font-size:1rem; font-weight:800; line-height:1.25; }
 </style>
 """
 
@@ -83,8 +90,9 @@ def profile_html(name, role):
 
 
 def feedback_html(liked, disliked):
-    return (f'<div class="mr-fb good">👍 Liked: {liked} movies</div>'
-            f'<div class="mr-fb bad">👎 Disliked: {disliked} movies</div>')
+    noun = lambda n: "movie" if n == 1 else "movies"
+    return (f'<div class="mr-fb good">👍 Liked: {liked} {noun(liked)}</div>'
+            f'<div class="mr-fb bad">👎 Disliked: {disliked} {noun(disliked)}</div>')
 
 
 def card_html(title, genres, poster_url):
@@ -98,7 +106,7 @@ def card_html(title, genres, poster_url):
         poster = (f'<div class="mr-poster" style="background:linear-gradient(160deg,'
                   f'hsl({hue},45%,30%),hsl({(hue + 40) % 360},50%,13%))">{name}</div>')
     chip = f'<div class="mr-chip">{escape(genres)}</div>' if genres else ""
-    return f'<div class="mr-card">{poster}<div class="mr-title">{label}</div>{chip}</div>'
+    return f'<div class="mr-card">{poster}<div class="mr-title" title="{label}">{label}</div>{chip}</div>'
 
 
 def stat_html(label, value):

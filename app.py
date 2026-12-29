@@ -145,18 +145,19 @@ if chosen_genres:
 
 st.markdown(header_html(display_name, role), unsafe_allow_html=True)
 
-main, panel = st.columns([4.4, 1.2], gap="large")
+main, panel = st.columns([5.2, 1.0], gap="medium")
 
 # ---------------------------------------------------------------- right panel
 with panel:
     st.markdown('<div class="mr-panel-title">Model</div>', unsafe_allow_html=True)
-    st.markdown(stat_html("Model: Hybrid", "SVD + item-kNN + popularity"), unsafe_allow_html=True)
+    st.markdown(stat_html("Model", "Hybrid: SVD + kNN + popularity"), unsafe_allow_html=True)
     stats = model_stats()
     if stats is not None:
         st.markdown(stat_html("Precision@10 (test)", f"{stats['precision@10']:.4f}"), unsafe_allow_html=True)
         st.markdown(stat_html("NDCG@10 (test)", f"{stats['ndcg@10']:.4f}"), unsafe_allow_html=True)
         st.markdown(stat_html("Coverage", f"{stats['coverage']:.4f}"), unsafe_allow_html=True)
-    st.markdown(stat_html("Live feedback loop", f"Active · {len(events)} events"),
+    n_ev = len(events)
+    st.markdown(stat_html("Live feedback loop", f"Active · {n_ev} event{'' if n_ev == 1 else 's'}"),
                 unsafe_allow_html=True)
 
 # ---------------------------------------------------------------- main area
